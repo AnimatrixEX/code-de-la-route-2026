@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 108">
+  <!-- Warning triangle (point up) -->
+  <polygon points="60,6 114,103 6,103" fill="white" stroke="#CC0000" stroke-width="9"/>
+  <!-- Child 1 (left, larger) -->
+  <circle cx="42" cy="43" r="9" fill="#333"/>
+  <line x1="42" y1="52" x2="42" y2="76" stroke="#333" stroke-width="7" stroke-linecap="round"/>
+  <line x1="42" y1="62" x2="31" y2="73" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+  <line x1="42" y1="62" x2="53" y2="71" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+  <line x1="42" y1="76" x2="35" y2="91" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+  <line x1="42" y1="76" x2="49" y2="91" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+  <!-- Child 2 (right, slightly behind) -->
+  <circle cx="67" cy="47" r="8" fill="#333"/>
+  <line x1="67" y1="55" x2="67" y2="78" stroke="#333" stroke-width="6" stroke-linecap="round"/>
+  <line x1="67" y1="64" x2="57" y2="74" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+  <line x1="67" y1="64" x2="77" y2="73" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+  <line x1="67" y1="78" x2="61" y2="92" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+  <line x1="67" y1="78" x2="73" y2="92" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80">
+  <rect width="160" height="80" rx="6" fill="#003399"/>
+  <!-- Arrow shaft -->
+  <rect x="22" y="34" width="90" height="12" fill="white"/>
+  <!-- Arrow head -->
+  <polygon points="108,18 148,40 108,62" fill="white"/>
+</svg>

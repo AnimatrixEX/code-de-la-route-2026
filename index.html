@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code de la Route 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo">
+    <div class="flag"><span></span><span></span><span></span></div>
+    <span class="logo-text">République Française</span>
+  </div>
+  <span class="badge-year">2026</span>
+</header>
+
+<nav class="nav-tabs" role="tablist" aria-label="Navigation principale">
+  <button class="nav-tab active" id="tab-quiz" role="tab" aria-selected="true" onclick="showTab('quiz')">🎯 Questionnaire</button>
+  <button class="nav-tab" id="tab-lessons" role="tab" aria-selected="false" onclick="showTab('lessons')">📚 Leçons</button>
+</nav>
+
+<!-- HOME -->
+<div id="home-screen">
+  <canvas id="bg-canvas"></canvas>
+  <div class="hero">
+    <div class="hero-eyebrow">Examen officiel simulé</div>
+    <h1>Code de la<br><em>Route</em></h1>
+    <p class="hero-sub">Testez vos connaissances avec 40 questions du programme officiel 2026. Chronomètre, score par catégorie et corrections détaillées.</p>
+    <div class="online-bar" id="online-bar" aria-live="polite">
+      <span class="online-dot" id="online-dot"></span>
+      <span id="online-text">Connexion…</span>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-val" id="stat-questions">40</div><div class="stat-lbl">Questions</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><div class="stat-val" id="stat-timer">20s</div><div class="stat-lbl">Par question</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><div class="stat-val">6</div><div class="stat-lbl">Catégories</div></div>
+    </div>
+    <div id="last-result-bar" class="last-result-bar" style="display:none" aria-live="polite"></div>
+    <button class="btn-start" id="btn-start" aria-label="Commencer le test de code de la route">
+      Commencer le test
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="home-settings">
+      <div class="hs-row">
+        <span class="hs-label">⏱ Chronomètre</span>
+        <label class="toggle"><input type="checkbox" id="opt-timer" checked onchange="applySettings()"><span class="toggle-slider"></span></label>
+      </div>
+      <div class="hs-sep"></div>
+      <div class="hs-row">
+        <span class="hs-label">❓ Questions</span>
+        <div class="setting-chips" id="opt-questions-group">
+          <button class="chip" data-val="10" onclick="selectChip(this)">10</button>
+          <button class="chip" data-val="20" onclick="selectChip(this)">20</button>
+          <button class="chip active" data-val="40" onclick="selectChip(this)">40</button>
+        </div>
+      </div>
+      <div class="hs-sep"></div>
+      <div class="hs-row">
+        <span class="hs-label">📚 Entraînement</span>
+        <label class="toggle"><input type="checkbox" id="opt-training" onchange="applySettings()"><span class="toggle-slider"></span></label>
+      </div>
+    </div>
+    <div class="cats-preview">
+      <span class="cat-chip">🚦 Signalisation</span>
+      <span class="cat-chip">⚠️ Priorités</span>
+      <span class="cat-chip">🏎️ Vitesses</span>
+      <span class="cat-chip">🍷 Alcool &amp; Drogues</span>
+      <span class="cat-chip">🦺 Équipement</span>
+      <span class="cat-chip">🛞 Comportement</span>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz-screen">
+  <div class="quiz-topbar" role="status" aria-label="Progression du quiz">
+    <div class="q-counter">Question <span id="q-num">1</span> / <span id="q-total">40</span></div>
+    <div class="timer-ring">
+      <svg viewBox="0 0 52 52"><circle class="timer-track" cx="26" cy="26" r="22"/><circle class="timer-fill" id="timer-arc" cx="26" cy="26" r="22" stroke-dasharray="138.2" stroke-dashoffset="0"/></svg>
+      <div class="timer-num" id="timer-num">20</div>
+    </div>
+  </div>
+  <div class="progress-wrap"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  <div id="q-body">
+    <div class="cat-tag" id="cat-tag"></div>
+    <div class="question-text" id="q-text"></div>
+    <div id="q-img-wrap" style="display:none">
+      <img id="q-img" class="question-img" alt="Illustration de la question">
+    </div>
+    <div class="options" id="options"></div>
+    <div class="explanation-box" id="exp-box" aria-live="polite"><div class="exp-head">💡 Explication</div><p id="exp-text"></p></div>
+  </div>
+  <div class="quiz-nav">
+    <div class="score-mini" aria-live="polite">Bonnes réponses : <strong id="score-live">0</strong></div>
+    <button class="btn-next" id="btn-next">Suivant <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</div>
+
+<!-- SCORE -->
+<div id="score-screen">
+  <div class="score-header">
+    <div class="score-big">
+      <svg viewBox="0 0 160 160"><circle class="score-track" cx="80" cy="80" r="70"/><circle class="score-arc" id="score-arc" cx="80" cy="80" r="70" stroke-dasharray="439.8" stroke-dashoffset="439.8"/></svg>
+      <div class="score-inner"><div class="score-pct" id="s-pct">0%</div><small id="s-fraction">0/40</small></div>
+    </div>
+    <div class="score-title" id="s-title"></div>
+    <div class="score-sub" id="s-sub"></div>
+  </div>
+  <div class="score-cards">
+    <div class="sc"><div class="sc-val green" id="s-correct">0</div><div class="sc-lbl">Correctes</div></div>
+    <div class="sc"><div class="sc-val red" id="s-wrong">0</div><div class="sc-lbl">Erreurs</div></div>
+    <div class="sc"><div class="sc-val" id="s-time">—</div><div class="sc-lbl">Temps total</div></div>
+  </div>
+  <div class="cat-breakdown"><h3>Score par catégorie</h3><div id="cat-rows"></div></div>
+  <div class="review-section">
+    <button class="review-toggle" id="review-toggle"><span>📋 Revoir mes erreurs</span><span class="chevron">▼</span></button>
+    <div class="review-list" id="review-list"></div>
+  </div>
+  <div class="score-btns">
+    <button class="btn-outline" id="btn-restart">🔄 Recommencer</button>
+    <button class="btn-primary" id="btn-wrong-only">⚡ Réviser mes erreurs</button>
+    <button class="btn-outline btn-export" id="btn-export" onclick="exportResults()">📥 Exporter</button>
+  </div>
+</div>
+
+<!-- LEÇONS LIST -->
+<div id="lessons-screen">
+  <div class="lessons-intro">
+    <h2>📚 Leçons</h2>
+    <p>Parcourez les 7 thèmes du code de la route 2026 avant de passer le test.</p>
+  </div>
+  <div class="lessons-grid" id="lessons-grid"></div>
+</div>
+
+<!-- LEÇON DÉTAIL -->
+<div id="lesson-detail-screen">
+  <button class="lesson-back" id="lesson-back">← Retour aux leçons</button>
+  <div id="lesson-content"></div>
+</div>
+
+</div>
+
+
+<footer>Questionnaire pédagogique — Non officiel — Code de la Route France 2026</footer>
+
+
+<script src="data.js?v=6"></script>
+<script src="app.js?v=6"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 108">
+  <!-- Warning triangle (point up) -->
+  <polygon points="60,6 114,103 6,103" fill="white" stroke="#CC0000" stroke-width="9"/>
+  <!-- Car body (slightly rotated to show skid) -->
+  <rect x="36" y="48" width="42" height="24" rx="4" fill="#333" transform="rotate(-10,57,60)"/>
+  <rect x="42" y="36" width="26" height="17" rx="3" fill="#333" transform="rotate(-10,55,44)"/>
+  <!-- Skid marks (wavy lines below) -->
+  <path d="M30,83 Q41,79 52,84 Q63,89 74,83" stroke="#555" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M36,91 Q47,87 58,91 Q69,95 80,91" stroke="#555" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

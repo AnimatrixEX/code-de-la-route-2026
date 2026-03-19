@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <!-- Background (grass/terrain) -->
+  <rect width="180" height="180" fill="#c5d8b0"/>
+  <!-- Vertical road (top segment) -->
+  <rect x="72" y="0" width="36" height="72" fill="#6b6b6b"/>
+  <!-- Vertical road (bottom segment) -->
+  <rect x="72" y="108" width="36" height="72" fill="#6b6b6b"/>
+  <!-- Horizontal road (left segment) -->
+  <rect x="0" y="72" width="72" height="36" fill="#6b6b6b"/>
+  <!-- Horizontal road (right segment) -->
+  <rect x="108" y="72" width="72" height="36" fill="#6b6b6b"/>
+  <!-- Intersection box -->
+  <rect x="72" y="72" width="36" height="36" fill="#6b6b6b"/>
+  <!-- Road center dashes -->
+  <line x1="90" y1="4"   x2="90" y2="69"  stroke="white" stroke-width="2" stroke-dasharray="8,6"/>
+  <line x1="90" y1="111" x2="90" y2="176" stroke="white" stroke-width="2" stroke-dasharray="8,6"/>
+  <line x1="4"  y1="90"  x2="69" y2="90"  stroke="white" stroke-width="2" stroke-dasharray="8,6"/>
+  <line x1="111" y1="90" x2="176" y2="90" stroke="white" stroke-width="2" stroke-dasharray="8,6"/>
+
+  <!-- CAR "Vous" (blue) — going up, placed at bottom of vertical road -->
+  <rect x="78" y="130" width="20" height="28" rx="3" fill="#2255CC"/>
+  <rect x="81" y="134" width="14" height="11" rx="2" fill="#88BBFF"/>
+  <circle cx="82"  cy="159" r="3.5" fill="#111"/>
+  <circle cx="95"  cy="159" r="3.5" fill="#111"/>
+  <!-- Direction arrow for Vous (up) -->
+  <polygon points="88,118 82,131 94,131" fill="#2255CC"/>
+  <!-- Label -->
+  <text x="102" y="150" font-family="Arial,sans-serif" font-size="11" fill="#2255CC" font-weight="bold">Vous</text>
+
+  <!-- CAR "B" (red) — coming from the right, going left -->
+  <rect x="130" y="78" width="28" height="20" rx="3" fill="#CC3333"/>
+  <rect x="134" y="81" width="11" height="14" rx="2" fill="#FF9999"/>
+  <circle cx="132" cy="79"  r="3.5" fill="#111"/>
+  <circle cx="132" cy="97"  r="3.5" fill="#111"/>
+  <!-- Direction arrow for B (left) -->
+  <polygon points="118,88 131,82 131,94" fill="#CC3333"/>
+  <!-- Label -->
+  <text x="140" y="70" font-family="Arial,sans-serif" font-size="14" fill="#CC3333" font-weight="bold">B</text>
+</svg>

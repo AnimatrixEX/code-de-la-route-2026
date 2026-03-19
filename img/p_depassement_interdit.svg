@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="55" fill="white" stroke="#CC0000" stroke-width="9"/>
+  <!-- Black car (left) -->
+  <rect x="16" y="50" width="34" height="22" rx="5" fill="#333"/>
+  <rect x="20" y="39" width="22" height="16" rx="3" fill="#333"/>
+  <circle cx="23" cy="73" r="5" fill="#555"/>
+  <circle cx="43" cy="73" r="5" fill="#555"/>
+  <!-- Red car (right, slightly ahead) -->
+  <rect x="52" y="46" width="34" height="22" rx="5" fill="#CC0000"/>
+  <rect x="56" y="35" width="22" height="16" rx="3" fill="#CC0000"/>
+  <circle cx="59" cy="69" r="5" fill="#990000"/>
+  <circle cx="79" cy="69" r="5" fill="#990000"/>
+</svg>

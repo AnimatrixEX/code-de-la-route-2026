@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <polygon points="35,5 85,5 115,35 115,85 85,115 35,115 5,85 5,35" fill="#CC0000" stroke="white" stroke-width="4"/>
+  <polygon points="38,12 82,12 108,38 108,82 82,108 38,108 12,82 12,38" fill="none" stroke="white" stroke-width="2.5"/>
+  <text x="60" y="73" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="28" font-weight="900" fill="white">STOP</text>
+</svg>

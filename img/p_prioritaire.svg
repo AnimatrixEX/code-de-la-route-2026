@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- White outer square rotated 45° (border) -->
+  <polygon points="60,4 116,60 60,116 4,60" fill="white" stroke="#888" stroke-width="1"/>
+  <!-- Yellow inner diamond -->
+  <polygon points="60,14 106,60 60,106 14,60" fill="#FFCC00"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Blue circle (stationnement interdit) -->
+  <circle cx="60" cy="60" r="55" fill="#003399" stroke="white" stroke-width="4"/>
+  <!-- Red diagonal bar (top-right to bottom-left) -->
+  <line x1="90" y1="20" x2="30" y2="100" stroke="#CC0000" stroke-width="14" stroke-linecap="round"/>
+</svg>
